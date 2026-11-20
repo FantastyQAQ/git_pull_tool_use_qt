@@ -287,6 +287,18 @@
           </File>
           <File>
             <Type>2</Type>
+            <Name>Qt5Network.dll</Name>
+            <File>E:\code\qt\github_pull_tool\pack\app_32\Qt5Network.dll</File>
+            <ActiveX>False</ActiveX>
+            <ActiveXInstall>False</ActiveXInstall>
+            <Action>0</Action>
+            <OverwriteDateTime>False</OverwriteDateTime>
+            <OverwriteAttributes>False</OverwriteAttributes>
+            <PassCommandLine>False</PassCommandLine>
+            <HideFromDialogs>0</HideFromDialogs>
+          </File>
+          <File>
+            <Type>2</Type>
             <Name>Qt5Svg.dll</Name>
             <File>E:\code\qt\github_pull_tool\pack\app_32\Qt5Svg.dll</File>
             <ActiveX>False</ActiveX>
