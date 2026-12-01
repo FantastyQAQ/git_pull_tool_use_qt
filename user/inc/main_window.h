@@ -2,8 +2,8 @@
  * @file        main_window.h
  * @brief       主窗口类声明：UI 展示与操作入口
  * @author      lch (fantasylch@foxmail.com)
- * @version     1.5
- * @date        20261113
+ * @version     1.6
+ * @date        20261201
  * @note        Git 扫描与拉取功能由 GitManager 异步提供，本类负责展示与状态控制
  *
  * @copyright   Copyright (c) 2026 by OLE, All Rights Reserved.
@@ -17,6 +17,7 @@
  * <tr><td>20261108    <td>1.3       <td>lch       <td>移除设置持久化相关接口
  * <tr><td>20261108    <td>1.4       <td>lch       <td>新增批量设置行勾选状态的接口
  * <tr><td>20261113    <td>1.5       <td>lch       <td>状态栏新增当前仓库进度与拉取流量
+ * <tr><td>20261201    <td>1.6       <td>lch       <td>新增日志面板右键清除输出
  * </table>
  */
 #ifndef MAINWINDOW_H
@@ -121,6 +122,11 @@ private slots:
      *
      */
     void on_table_context_menu(const QPoint &pos); // 表格右键菜单
+    /**
+     * @brief       日志面板右键菜单（含清除输出）
+     *
+     */
+    void on_log_context_menu(const QPoint &pos);   // 日志右键菜单（清除输出）
     /**
      * @brief       首列勾选变化后同步全选框
      *

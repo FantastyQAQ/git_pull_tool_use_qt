@@ -2,8 +2,8 @@
  * @file        main_window.cpp
  * @brief       主窗口实现：界面搭建、仓库表格/日志展示与操作入口
  * @author      lch (fantasylch@foxmail.com)
- * @version     1.8
- * @date        20261113
+ * @version     1.9
+ * @date        20261201
  * @note        扫描与拉取逻辑在 GitManager 中异步执行，日志、代次、进度与勾选状态统一维护
  *
  * @copyright   Copyright (c) 2026 by OLE, All Rights Reserved.
@@ -20,6 +20,7 @@
  * <tr><td>20261108    <td>1.6       <td>lch       <td>表格支持拖动多选，右键菜单新增选择/取消选择
  * <tr><td>20261113    <td>1.7       <td>lch       <td>扫描完成后按落后数自动勾选，无变化的取消勾选
  * <tr><td>20261113    <td>1.8       <td>lch       <td>状态栏新增当前仓库进度与拉取流量，流量按 k / M 双单位显示
+ * <tr><td>20261201    <td>1.9       <td>lch       <td>日志面板右键新增清除输出，保留原生复制/全选
  * </table>
  */
 #include "main_window.h"
@@ -41,6 +42,7 @@
 #include <QTimer>
 #include <QStatusBar>
 #include <QMenu>
+#include <QScopedPointer>
 #include <QDesktopServices>
 #include <QClipboard>
 #include <QItemSelectionModel>
@@ -285,6 +287,10 @@ void MainWindow::setup_ui()
     m_log->setReadOnly(true);
     m_log->setFont(QFont(QStringLiteral("Consolas"), 9));
     m_log->document()->setMaximumBlockCount(kMaxLogBlocks);
+    // 右键菜单由 on_log_context_menu 在原生菜单基础上追加「清除输出」
+    m_log->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_log, &QTextEdit::customContextMenuRequested,
+            this, &MainWindow::on_log_context_menu);
     logLayout->addWidget(m_log, 1);
     splitter->addWidget(logPanel);
     splitter->setStretchFactor(0, 7);
@@ -580,6 +586,31 @@ void MainWindow::on_table_context_menu(const QPoint &pos)
         // 复制右键所在行的 origin 远程地址到剪贴板
         QApplication::clipboard()->setText(m_repos[clickedRow].remoteUrl);
     }
+}
+
+/**
+ * @brief       日志面板右键菜单：原生项基础上追加清除输出
+ *
+ * @param[in]   {pos} const QPoint& 日志框视口内的右键坐标
+ * @return      none
+ * @retval      none
+ * @details     菜单保留 QTextEdit 原生的复制/全选；选中「清除输出」时清空当前日志，正在执行的任务后续日志仍会继续追加。
+ * @doxygen_sig_fp ea26fb57254b8cdd
+ */
+void MainWindow::on_log_context_menu(const QPoint &pos)
+{
+    // 以 QTextEdit 原生菜单为底（含复制、全选），保证原有操作不丢失；
+    // createStandardContextMenu 返回的菜单由调用方持有，这里用 QScopedPointer 确保释放
+    QScopedPointer<QMenu> menu(m_log->createStandardContextMenu());
+
+    // 在原生项下方追加分隔线与「清除输出」，日志为空时置灰避免无效点击
+    menu->addSeparator();
+    QAction *clearAct = menu->addAction(QStringLiteral("清除输出"));
+    clearAct->setEnabled(!m_log->document()->isEmpty());
+
+    // 在鼠标位置弹出；仅当选中「清除输出」时清空当前已打印的日志内容
+    if (menu->exec(m_log->viewport()->mapToGlobal(pos)) == clearAct)
+        m_log->clear();
 }
 
 /**

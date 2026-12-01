@@ -8,7 +8,7 @@
 - 表格展示仓库路径、分支、状态（最新 / 落后 / 工作区有改动 / 分离 HEAD / 无上游）、落后提交数与远程地址
 - 一键拉取全部或仅拉取勾选仓库，自动跳过脏工作区、分离 HEAD、合并/变基进行中的仓库
 - 扫描与拉取均在后台异步执行，界面不卡顿；「停止」按钮可随时中止
-- 状态颜色图例、摘要统计与进度条；右键菜单支持打开所在目录、复制远程地址
+- 状态颜色图例、摘要统计与进度条；表格右键菜单支持打开所在目录、复制远程地址，日志右键可清除输出
 - 左上角提供「关于」「更新说明」「退出」入口
 
 ## 使用方法
@@ -35,7 +35,7 @@ A Qt Widgets desktop tool for Windows: recursively scans a given root directory 
 - Table view of repo path, branch, status (up to date / behind / dirty / detached HEAD / no upstream), behind count and remote URL
 - Pull all or pull selected; dirty, detached, in-progress-merge and upstream-less repos are skipped automatically
 - Scanning and pulling run asynchronously in the background — the UI never freezes; a Stop button aborts at any time
-- Status color legend, summary and progress bar; context menu to open the folder or copy the remote URL
+- Status color legend, summary and progress bar; context menu to open the folder or copy the remote URL, and the log panel can be cleared from its context menu
 - "About", "Update Notes" and "Exit" buttons at the top-left corner
 
 ## Usage
